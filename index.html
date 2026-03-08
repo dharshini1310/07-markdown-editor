@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MarkEdit — Markdown Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">✦ MarkEdit</div>
+      <div class="toolbar">
+        <button onclick="insertMd('**','**')" title="Bold"><b>B</b></button>
+        <button onclick="insertMd('*','*')" title="Italic"><i>I</i></button>
+        <button onclick="insertMd('~~','~~')" title="Strikethrough"><s>S</s></button>
+        <button onclick="insertMd('`','`')" title="Code">‹/›</button>
+        <button onclick="insertLine('## ')" title="Heading">H2</button>
+        <button onclick="insertLine('- ')" title="List">• –</button>
+        <button onclick="insertLine('> ')" title="Blockquote">" "</button>
+        <button onclick="insertMd('**[','](url)**')" title="Link">🔗</button>
+        <button onclick="insertLine('---')" title="Divider">—</button>
+        <div class="separator"></div>
+        <button onclick="newDoc()" title="New">New</button>
+        <button onclick="saveDoc()" title="Save" class="save-btn">💾 Save</button>
+        <button onclick="exportHtml()" title="Export HTML">Export</button>
+      </div>
+      <div class="view-toggles">
+        <button class="view-btn active" onclick="setView('split',this)" title="Split">⧉ Split</button>
+        <button class="view-btn" onclick="setView('edit',this)" title="Edit only">✏ Edit</button>
+        <button class="view-btn" onclick="setView('preview',this)" title="Preview only">👁 Preview</button>
+      </div>
+    </header>
+
+    <!-- Docs Sidebar -->
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <span>Documents</span>
+          <button onclick="newDoc()" class="new-btn">+</button>
+        </div>
+        <div id="doc-list" class="doc-list"></div>
+      </aside>
+
+      <!-- Editor & Preview -->
+      <div class="editor-area" id="editor-area">
+        <div class="editor-pane">
+          <div class="pane-header">MARKDOWN <span id="word-count" class="word-count"></span></div>
+          <textarea id="editor" spellcheck="false" placeholder="Start writing in Markdown..."></textarea>
+        </div>
+        <div class="preview-pane" id="preview-pane">
+          <div class="pane-header">PREVIEW</div>
+          <div id="preview" class="preview-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
